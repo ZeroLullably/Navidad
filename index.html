@@ -15,7 +15,7 @@ body{font-family:VanillaCaramel,system-ui,sans-serif}
 .screen.active{opacity:1;visibility:visible}
 .art{display:block;width:100%;height:100%;object-fit:contain}
 #intro{background:#d9efff}
-#intro img{width:100%;height:100%;object-fit:contain}
+#intro img{width:100%;height:100%;object-fit:contain;max-width:100vw;max-height:100vh}
 #home{cursor:pointer}
 #home .art{transition:filter .25s ease}
 #home:hover .art{filter:saturate(1.08)}
@@ -53,7 +53,7 @@ home.addEventListener('click',enter);
 home.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
 document.getElementById('exit').addEventListener('click',()=>show('goodbye'));
 // La animación inicial se reproduce antes de mostrar el botón de entrada.
-window.addEventListener('load',()=>window.setTimeout(()=>show('home'),4200));
+window.addEventListener('load',()=>window.setTimeout(()=>show('home'),7000));
 </script>
 </body>
 </html>
