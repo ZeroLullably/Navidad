@@ -14,8 +14,12 @@ body{font-family:VanillaCaramel,system-ui,sans-serif}
 .screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s; background:#eaf6ff}
 .screen.active{opacity:1;visibility:visible}
 .art{display:block;width:100%;height:100%;object-fit:contain}
-#intro{background:#d9efff}
-#intro img{width:100%;height:100%;object-fit:contain;max-width:100vw;max-height:100vh}
+#intro{background:#d9efff;overflow:hidden}
+#intro video{display:block;width:100%;height:100%;object-fit:contain;max-width:100vw;max-height:100vh}
+#startVideo{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.95);border-radius:999px;padding:12px 27px;color:#fff;background:rgba(106,158,220,.82);font:22px Starbim,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 18px #648dbb66;transition:transform .2s,background .2s}
+#startVideo:hover{transform:translate(-50%,-50%) scale(1.06);background:rgba(93,137,199,.94)}
+#startVideo:focus-visible{outline:3px solid #e77bda;outline-offset:4px}
+#startVideo.hidden{display:none}
 #home{cursor:pointer}
 #home .art{transition:filter .25s ease}
 #home:hover .art{filter:saturate(1.08)}
@@ -30,8 +34,12 @@ body{font-family:VanillaCaramel,system-ui,sans-serif}
 </head>
 <body>
 <main>
-<section class="screen active" id="intro" aria-label="Animación de bienvenida">
-<img src="assets/Comp_1.gif" alt="Animación de cupcakes mágicos">
+<section class="screen active" id="intro" aria-label="Vídeo de bienvenida">
+<video id="introVideo" playsinline preload="auto">
+<source src="assets/intro-con-musica.mp4" type="video/mp4">
+Tu navegador no puede reproducir este vídeo.
+</video>
+<button id="startVideo" type="button">Comenzar</button>
 </section>
 <section class="screen" id="home" role="button" tabindex="0" aria-label="Entrar a la invitación">
 <img class="art" src="assets/Frame 3.png" alt="Entrar">
@@ -52,8 +60,19 @@ function enter(){show('invitation')}
 home.addEventListener('click',enter);
 home.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter();}});
 document.getElementById('exit').addEventListener('click',()=>show('goodbye'));
-// La animación inicial se reproduce antes de mostrar el botón de entrada.
-window.addEventListener('load',()=>window.setTimeout(()=>show('home'),7050));
+// El primer toque inicia vídeo y música juntos; los navegadores suelen bloquear audio automático.
+const introVideo=document.getElementById('introVideo');
+const startVideo=document.getElementById('startVideo');
+startVideo.addEventListener('click',async()=>{
+  startVideo.classList.add('hidden');
+  introVideo.currentTime=0;
+  try{
+    await introVideo.play();
+  }catch(error){
+    startVideo.classList.remove('hidden');
+  }
+});
+introVideo.addEventListener('ended',()=>show('home'));
 </script>
 </body>
 </html>
